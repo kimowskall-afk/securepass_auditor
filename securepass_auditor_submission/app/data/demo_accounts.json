@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ACC-001",
+    "site": "University Portal",
+    "username": "student@example.ac.uk",
+    "password": "Campus2026!",
+    "category": "Education",
+    "notes": "Course portal"
+  },
+  {
+    "id": "ACC-002",
+    "site": "Cloud Storage",
+    "username": "faheem.security",
+    "password": "CloudDrive7",
+    "category": "Work",
+    "notes": "Project files"
+  },
+  {
+    "id": "ACC-003",
+    "site": "Online Banking",
+    "username": "secureuser88",
+    "password": "Q!2mZ9@wL4#1",
+    "category": "Finance",
+    "notes": "High-value account"
+  },
+  {
+    "id": "ACC-004",
+    "site": "Streaming",
+    "username": "weekend.viewer",
+    "password": "CloudDrive7",
+    "category": "Entertainment",
+    "notes": "Reused on purpose for demo"
+  },
+  {
+    "id": "ACC-005",
+    "site": "Social Media",
+    "username": "faheem.social",
+    "password": "abc123",
+    "category": "Social",
+    "notes": "Weak demo account"
+  }
+]

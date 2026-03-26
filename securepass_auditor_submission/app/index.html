@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecurePass Auditor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">S</div>
+      <div>
+        <h1>SecurePass Auditor</h1>
+        <p>Password health checker</p>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-link active" data-target="overview">Overview</button>
+      <button class="nav-link" data-target="dashboard">Risk dashboard</button>
+      <button class="nav-link" data-target="accounts">Accounts</button>
+      <button class="nav-link" data-target="insights">Insights</button>
+      <button class="nav-link" data-target="editor">Account editor</button>
+    </nav>
+    <section class="feature-box">
+      <h2>Project features</h2>
+      <ul>
+        <li>JSON import and export</li>
+        <li>Strength analysis</li>
+        <li>Reuse detection</li>
+        <li>Browser storage</li>
+        <li>Search and filter</li>
+        <li>Password generator</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main class="main-shell">
+    <section class="hero card section visible" id="overview">
+      <div>
+        <span class="eyebrow">COMP1004 Cyber Security SPA</span>
+        <h2>Analyse weak and reused passwords, organise records, and export clean JSON data.</h2>
+        <p>Import account records, review strength, edit entries and download updated JSON.</p>
+        <div class="hero-actions">
+          <label class="btn primary file-btn">Import JSON <input type="file" id="fileInput" accept=".json" hidden /></label>
+          <button class="btn primary ghost" id="loadDemoBtn">Load demo data</button>
+          <button class="btn primary ghost" id="exportBtn">Export JSON</button>
+          <button class="btn danger" id="clearBtn">Clear data</button>
+        </div>
+      </div>
+      <div class="goal-box">
+        <p class="label">Primary goal</p>
+        <h3>Reduce weak and reused passwords</h3>
+        <p class="label">Input</p>
+        <strong>JSON dataset</strong>
+        <p class="label">Output</p>
+        <strong>Updated JSON file</strong>
+      </div>
+    </section>
+
+    <section class="metrics-grid section visible" id="dashboard">
+      <article class="metric card"><p>Total accounts</p><h3 id="totalMetric">0</h3><span>Live dashboard metric</span></article>
+      <article class="metric card"><p>Weak passwords</p><h3 id="weakMetric">0</h3><span>Live dashboard metric</span></article>
+      <article class="metric card"><p>Reused accounts</p><h3 id="reuseMetric">0</h3><span>Live dashboard metric</span></article>
+      <article class="metric card"><p>Unique ratio</p><h3 id="uniqueMetric">0%</h3><span>Live dashboard metric</span></article>
+    </section>
+
+    <section class="content-grid section visible" id="accounts">
+      <section class="card table-card">
+        <div class="section-head">
+          <h2>Account inventory</h2>
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search site, username or category" />
+            <select id="strengthFilter">
+              <option value="all">All health labels</option>
+              <option value="weak">Weak</option>
+              <option value="moderate">Moderate</option>
+              <option value="strong">Strong</option>
+            </select>
+            <select id="reuseFilter">
+              <option value="all">All reuse states</option>
+              <option value="reused">Reused</option>
+              <option value="unique">Unique</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Site</th><th>Username</th><th>Category</th><th>Health</th><th>Reuse</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="accountTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card insights-card section visible" id="insights">
+        <h2>Risk insights</h2>
+        <div id="insightCards"></div>
+      </section>
+    </section>
+
+    <section class="card editor-card section visible" id="editor">
+      <div class="section-head"><h2>Editor preview</h2><p>Add or edit a record and reassess its password health instantly.</p></div>
+      <form id="accountForm">
+        <input type="hidden" id="accountId" />
+        <div class="editor-grid">
+          <input type="text" id="siteInput" placeholder="Website / application" required />
+          <input type="text" id="usernameInput" placeholder="Username / email" required />
+          <input type="text" id="categoryInput" placeholder="Category" required />
+          <input type="text" id="notesInput" placeholder="Notes" />
+        </div>
+        <div class="password-row">
+          <input type="password" id="passwordInput" placeholder="Password" required />
+          <button type="button" class="btn primary ghost" id="togglePasswordBtn">Show</button>
+          <button type="button" class="btn primary ghost" id="generateBtn">Generate</button>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Save account</button>
+          <button type="button" class="btn primary ghost" id="resetFormBtn">Reset form</button>
+          <button type="button" class="btn primary ghost" id="saveBrowserBtn">Save to browser</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
